@@ -80,9 +80,7 @@ Edit `trees/main_tree.xml` to:
 - Modify tool behaviors
 - Change tree structure
 
-## Architecture
 
-See `IMPLEMENTATION.md` for detailed design documentation.
 
 
 
