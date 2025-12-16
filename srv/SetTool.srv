@@ -1,0 +1,9 @@
+# Request
+int32 tool_id    # ID of the tool to activate (-1 for idle/none)
+
+---
+
+# Response
+bool success     # True if tool_id was valid and set
+string message   # Descriptive message (optional, for debugging)
+

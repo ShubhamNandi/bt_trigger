@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root BTCPP_format="4" main_tree_to_execute="MainTree">
+  
+  <BehaviorTree ID="MainTree">
+    <!-- 
+      ReactiveFallback: Re-evaluates children on every tick
+      First successful condition's sequence runs
+      If active_tool_id changes, different subtree activates
+    -->
+    <ReactiveFallback name="ToolSelector">
+      
+      <!-- Idle State (tool_id = -1) -->
+      <Sequence name="IdleSequence">
+        <IsTool tool_id="-1" name="CheckIdle"/>
+        <SubTree ID="IdleBehavior"/>
+      </Sequence>
+
+      <!-- Tool 0 -->
+      <Sequence name="Tool0Sequence">
+        <IsTool tool_id="0" name="CheckTool0"/>
+        <SubTree ID="Tool0Behavior"/>
+      </Sequence>
+
+      <!-- Tool 1 -->
+      <Sequence name="Tool1Sequence">
+        <IsTool tool_id="1" name="CheckTool1"/>
+        <SubTree ID="Tool1Behavior"/>
+      </Sequence>
+
+      <!-- Tool 2 -->
+      <Sequence name="Tool2Sequence">
+        <IsTool tool_id="2" name="CheckTool2"/>
+        <SubTree ID="Tool2Behavior"/>
+      </Sequence>
+
+    </ReactiveFallback>
+  </BehaviorTree>
+
+  <!-- Subtree: Idle Behavior -->
+  <BehaviorTree ID="IdleBehavior">
+    <Sequence name="IdleActions">
+      <!-- Placeholder: Add idle actions here -->
+      <!-- Using AlwaysSuccess as placeholder - replace with actual tool actions -->
+      <AlwaysSuccess name="IdlePlaceholder"/>
+    </Sequence>
+  </BehaviorTree>
+
+  <!-- Subtree: Tool 0 Behavior (XXX) -->
+  <BehaviorTree ID="Tool0Behavior">
+    <Sequence name="Tool0Actions">
+      <!-- TODO: Implement Tool 0 behavior -->
+      <!-- Using AlwaysSuccess as placeholder - replace with actual tool actions -->
+      <AlwaysSuccess name="Tool0Placeholder"/>
+    </Sequence>
+  </BehaviorTree>
+
+  <!-- Subtree: Tool 1 Behavior (YYY) -->
+  <BehaviorTree ID="Tool1Behavior">
+    <Sequence name="Tool1Actions">
+      <!-- TODO: Implement Tool 1 behavior -->
+      <!-- Using AlwaysSuccess as placeholder - replace with actual tool actions -->
+      <AlwaysSuccess name="Tool1Placeholder"/>
+    </Sequence>
+  </BehaviorTree>
+
+  <!-- Subtree: Tool 2 Behavior (ZZZ) -->
+  <BehaviorTree ID="Tool2Behavior">
+    <Sequence name="Tool2Actions">
+      <!-- TODO: Implement Tool 2 behavior -->
+      <!-- Using AlwaysSuccess as placeholder - replace with actual tool actions -->
+      <AlwaysSuccess name="Tool2Placeholder"/>
+    </Sequence>
+  </BehaviorTree>
+
+</root>
+

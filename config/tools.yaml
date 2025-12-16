@@ -1,0 +1,23 @@
+/**:
+  ros__parameters:
+    # Tick rate for behavior tree (Hz)
+    tick_rate: 10.0
+    
+    # Path to behavior tree XML (relative to package share)
+    tree_file: "trees/main_tree.xml"
+    
+    # Default tool on startup (-1 = idle)
+    # Note: If state file exists, persisted tool will be used instead
+    default_tool_id: -1
+    
+    # Valid tool ID range (for validation)
+    min_tool_id: -1   # -1 allows idle state
+    max_tool_id: 2    # Update when adding tools
+    
+    # Path to JSON file for state persistence
+    # State file stores current_tool_id and previous_tool_id
+    # Use absolute path or relative path from source package
+    # Directory will be created automatically if it doesn't exist
+    # Can be overridden via launch file parameter
+    state_file_path: "state/tool_state.json"
+
