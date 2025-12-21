@@ -35,8 +35,14 @@ private:
   // Register custom BT nodes
   void registerCustomNodes();
 
+  // Load all behavior trees from directory
+  void loadAllBehaviorTrees();
+
   // Validate tool ID
   bool isValidToolId(int32_t tool_id) const;
+
+  // Get subtree name for a given tool ID
+  std::string getSubtreeNameForTool(int32_t tool_id) const;
 
   // State persistence
   void saveState() const;
@@ -62,6 +68,7 @@ private:
   double tick_rate_;
   std::string tree_file_;
   std::string state_file_path_;
+  std::string behavior_trees_dir_;
   int32_t default_tool_id_;
   int32_t min_tool_id_;
   int32_t max_tool_id_;

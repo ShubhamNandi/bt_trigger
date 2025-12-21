@@ -6,13 +6,16 @@
     # Path to behavior tree XML (relative to package share)
     tree_file: "trees/main_tree.xml"
     
-    # Default tool on startup (-1 = idle)
+    # Directory containing reusable behavior tree subtrees (relative to package share)
+    behavior_trees_dir: "behavior_trees"
+    
+    # Default tool on startup (0 = idle)
     # Note: If state file exists, persisted tool will be used instead
-    default_tool_id: -1
+    default_tool_id: 0
     
     # Valid tool ID range (for validation)
-    min_tool_id: -1   # -1 allows idle state
-    max_tool_id: 2    # Update when adding tools
+    min_tool_id: 0    # 0 = idle state
+    max_tool_id: 3    # Update when adding tools
     
     # Path to JSON file for state persistence
     # State file stores current_tool_id and previous_tool_id

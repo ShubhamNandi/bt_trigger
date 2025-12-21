@@ -1,0 +1,48 @@
+<root BTCPP_format="4">
+    <BehaviorTree ID="esc_top_surface">
+        <Sequence name="esc_top_surface">
+            <RosMessagePublisher name="progress_message_1"
+                                                message_string="active:substep1"
+                                                topic_name="/cleaning_subprocess_progress"/>
+            <SubTree ID="esc_tool_pick" _autoremap="true"/>
+            <RosMessagePublisher name="progress_message_1"
+                                    message_string="active:substep2"
+                                    topic_name="/cleaning_subprocess_progress"/>
+            <SubTree ID="esc_wipe_pick" _autoremap="true"/>
+            <RosMessagePublisher name="progress_message_1"
+                                    message_string="active:substep3"
+                                    topic_name="/cleaning_subprocess_progress"/>
+            <SubTree ID="esc_wet_wipe" _autoremap="true"/>
+            <RosMessagePublisher name="progress_message_1"
+                                    message_string="active:substep4"
+                                    topic_name="/cleaning_subprocess_progress"/>
+            <SubTree ID="esc_top_surface_cleaning" _autoremap="true"/>
+            <RosMessagePublisher name="progress_message_1"
+                                    message_string="active:substep5"
+                                    topic_name="/cleaning_subprocess_progress"/>
+            <SubTree ID="esc_wipe_pick_2" _autoremap="true"/>
+            <RosMessagePublisher name="progress_message_1"
+                                    message_string="active:substep6"
+                                    topic_name="/cleaning_subprocess_progress"/>
+            <SubTree ID="esc_wet_wipe" _autoremap="true"/>
+            <RosMessagePublisher name="progress_message_1"
+                                    message_string="active:substep7"
+                                    topic_name="/cleaning_subprocess_progress"/>
+            <SubTree ID="esc_top_surface_cleaning" _autoremap="true"/>
+            <RosMessagePublisher name="progress_message_1"
+                                    message_string="active:substep8"
+                                    topic_name="/cleaning_subprocess_progress"/>
+            <SubTree ID="esc_wipe_pick_3" _autoremap="true"/>
+            <RosMessagePublisher name="progress_message_1"
+                                    message_string="active:substep9"
+                                    topic_name="/cleaning_subprocess_progress"/>
+            <SubTree ID="esc_top_surface_cleaning" _autoremap="true"/>
+            <RosMessagePublisher name="progress_message_1"
+                                    message_string="active:substep10"
+                                    topic_name="/cleaning_subprocess_progress"/>
+            <SubTree ID="esc_tool_drop" _autoremap="true"/>
+
+
+        </Sequence>
+    </BehaviorTree>
+</root>

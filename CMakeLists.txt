@@ -35,6 +35,7 @@ add_executable(bt_executor_node
   src/main.cpp
   src/bt_executor_node.cpp
   src/bt_nodes/is_tool_condition.cpp
+  src/bt_nodes/placeholder_node.cpp
 )
 
 ament_target_dependencies(bt_executor_node
@@ -59,6 +60,7 @@ install(TARGETS
 install(DIRECTORY
   config
   trees
+  behavior_trees
   launch
   state
   DESTINATION share/${PROJECT_NAME}

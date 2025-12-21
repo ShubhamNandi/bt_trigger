@@ -1,0 +1,19 @@
+<root BTCPP_format="4">
+    <BehaviorTree ID="esc_top_surface">
+        <Sequence name="esc_top_surface">
+
+            <SubTree ID="esc_tool_pick" _autoremap="true"/>
+            <SubTree ID="esc_wipe_pick" _autoremap="true"/>
+            <SubTree ID="esc_wet_wipe" _autoremap="true"/>
+            <SubTree ID="esc_top_surface_cleaning" _autoremap="true"/>
+            <SubTree ID="esc_wipe_pick_2" _autoremap="true"/>
+            <SubTree ID="esc_wet_wipe" _autoremap="true"/>
+            <SubTree ID="esc_top_surface_cleaning" _autoremap="true"/>
+            <SubTree ID="esc_wipe_pick_3" _autoremap="true"/>
+            <SubTree ID="esc_top_surface_cleaning" _autoremap="true"/>
+            <SubTree ID="esc_tool_drop" _autoremap="true"/>
+
+
+        </Sequence>
+    </BehaviorTree>
+</root>

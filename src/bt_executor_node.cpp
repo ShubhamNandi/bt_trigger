@@ -1,5 +1,6 @@
 #include "bt_trigger/bt_executor_node.hpp"
 #include "bt_trigger/bt_nodes/is_tool_condition.hpp"
+#include "bt_trigger/bt_nodes/placeholder_node.hpp"
 
 #include <ament_index_cpp/get_package_share_directory.hpp>
 #include <chrono>
@@ -13,17 +14,18 @@ namespace bt_trigger
 
 BTExecutorNode::BTExecutorNode(const rclcpp::NodeOptions & options)
 : Node("bt_executor_node", options),
-  active_tool_id_(-1),
-  previous_tool_id_(-1),
+  active_tool_id_(0),
+  previous_tool_id_(0),
   tool_changed_(false)
 {
   // Declare parameters
   this->declare_parameter("tick_rate", 10.0);
   this->declare_parameter("tree_file", "trees/main_tree.xml");
-  this->declare_parameter("default_tool_id", -1);
-  this->declare_parameter("min_tool_id", -1);
-  this->declare_parameter("max_tool_id", 2);
+  this->declare_parameter("default_tool_id", 0);
+  this->declare_parameter("min_tool_id", 0);
+  this->declare_parameter("max_tool_id", 3);
   this->declare_parameter("state_file_path", std::string("state/tool_state.json"));
+  this->declare_parameter("behavior_trees_dir", std::string("behavior_trees"));
 
   // Get parameters
   tick_rate_ = this->get_parameter("tick_rate").as_double();
@@ -32,6 +34,7 @@ BTExecutorNode::BTExecutorNode(const rclcpp::NodeOptions & options)
   min_tool_id_ = this->get_parameter("min_tool_id").as_int();
   max_tool_id_ = this->get_parameter("max_tool_id").as_int();
   std::string state_path_param = this->get_parameter("state_file_path").as_string();
+  std::string behavior_trees_dir_param = this->get_parameter("behavior_trees_dir").as_string();
   
   // Resolve state file path from config
   // Simple: relative paths resolve to source package, absolute paths used as-is
@@ -60,6 +63,17 @@ BTExecutorNode::BTExecutorNode(const rclcpp::NodeOptions & options)
   
   // Always log the state file path on startup
   RCLCPP_INFO(this->get_logger(), "State JSON file path: %s", state_file_path_.c_str());
+
+  // Resolve behavior_trees_dir path (same logic as state_file_path)
+  if (behavior_trees_dir_param.find("/") == 0) {
+    // Absolute path - use as-is
+    behavior_trees_dir_ = behavior_trees_dir_param;
+  } else {
+    // Relative path - resolve relative to package share directory
+    std::string package_share = ament_index_cpp::get_package_share_directory("bt_trigger");
+    behavior_trees_dir_ = package_share + "/" + behavior_trees_dir_param;
+  }
+  RCLCPP_INFO(this->get_logger(), "Behavior trees directory: %s", behavior_trees_dir_.c_str());
 
   // Try to load persisted state
   loadState();
@@ -116,16 +130,106 @@ void BTExecutorNode::registerCustomNodes()
         std::ref(tool_changed_));
     });
 
-  RCLCPP_INFO(this->get_logger(), "Registered custom BT nodes");
+  // Register placeholder nodes for behavior trees that use these
+  // TODO: Replace with real implementations when available
+  factory_.registerNodeType<PlaceholderNode>("RosMessagePublisher");
+  factory_.registerNodeType<PlaceholderNode>("MotionCommandActionClient");
+
+  // Register placeholder subtrees that are referenced but don't exist
+  std::string unlock_tool_xml = R"(
+    <root BTCPP_format="4">
+      <BehaviorTree ID="UnlockTool">
+        <AlwaysSuccess name="UnlockToolPlaceholder"/>
+      </BehaviorTree>
+    </root>
+  )";
+  std::string lock_tool_xml = R"(
+    <root BTCPP_format="4">
+      <BehaviorTree ID="LockTool">
+        <AlwaysSuccess name="LockToolPlaceholder"/>
+      </BehaviorTree>
+    </root>
+  )";
+  std::string gripper_on_xml = R"(
+    <root BTCPP_format="4">
+      <BehaviorTree ID="GripperOn">
+        <AlwaysSuccess name="GripperOnPlaceholder"/>
+      </BehaviorTree>
+    </root>
+  )";
+  std::string gripper_off_xml = R"(
+    <root BTCPP_format="4">
+      <BehaviorTree ID="GripperOff">
+        <AlwaysSuccess name="GripperOffPlaceholder"/>
+      </BehaviorTree>
+    </root>
+  )";
+  
+  factory_.registerBehaviorTreeFromText(unlock_tool_xml);
+  factory_.registerBehaviorTreeFromText(lock_tool_xml);
+  factory_.registerBehaviorTreeFromText(gripper_on_xml);
+  factory_.registerBehaviorTreeFromText(gripper_off_xml);
+
+  RCLCPP_INFO(this->get_logger(), "Registered custom BT nodes and placeholder subtrees");
+}
+
+void BTExecutorNode::loadAllBehaviorTrees()
+{
+  if (!std::filesystem::exists(behavior_trees_dir_)) {
+    RCLCPP_WARN(this->get_logger(), "Behavior trees directory not found: %s", behavior_trees_dir_.c_str());
+    return;
+  }
+
+  int loaded_count = 0;
+  int failed_count = 0;
+
+  for (const auto& entry : std::filesystem::directory_iterator(behavior_trees_dir_)) {
+    if (entry.is_regular_file() && entry.path().extension() == ".xml") {
+      try {
+        factory_.registerBehaviorTreeFromFile(entry.path().string());
+        RCLCPP_DEBUG(this->get_logger(), "Loaded subtree: %s", entry.path().filename().c_str());
+        loaded_count++;
+      } catch (const std::exception& e) {
+        RCLCPP_WARN(this->get_logger(), "Failed to load %s: %s", 
+                   entry.path().filename().c_str(), e.what());
+        failed_count++;
+      }
+    }
+  }
+
+  // Log registered tree IDs for debugging
+  auto registered_trees = factory_.registeredBehaviorTrees();
+  RCLCPP_DEBUG(this->get_logger(), "Registered tree IDs: %zu total", registered_trees.size());
+  for (const auto& tree_id : registered_trees) {
+    RCLCPP_DEBUG(this->get_logger(), "  - %s", tree_id.c_str());
+  }
+
+  RCLCPP_INFO(this->get_logger(), "Loaded %d behavior tree file(s) from %s", 
+             loaded_count, behavior_trees_dir_.c_str());
+  if (failed_count > 0) {
+    RCLCPP_WARN(this->get_logger(), "Failed to load %d behavior tree file(s)", failed_count);
+  }
 }
 
 void BTExecutorNode::initializeBehaviorTree()
 {
+  // Load all subtrees from behavior_trees/ directory first
+  // This makes all subtrees available for reference in main_tree.xml
+  loadAllBehaviorTrees();
+
   // Get package share directory
   std::string package_share = ament_index_cpp::get_package_share_directory("bt_trigger");
   std::string tree_path = package_share + "/" + tree_file_;
 
   RCLCPP_INFO(this->get_logger(), "Loading behavior tree from: %s", tree_path.c_str());
+
+  // Register main tree file first, then create tree from registered ID
+  try {
+    factory_.registerBehaviorTreeFromFile(tree_path);
+  } catch (const std::exception & e) {
+    RCLCPP_ERROR(this->get_logger(), "Failed to register main behavior tree: %s", e.what());
+    throw;
+  }
 
   // Create blackboard
   blackboard_ = BT::Blackboard::create();
@@ -134,12 +238,12 @@ void BTExecutorNode::initializeBehaviorTree()
   blackboard_->set("active_tool_id", active_tool_id_.load());
   blackboard_->set("tool_changed", tool_changed_.load());
 
-  // Create tree from file
+  // Create tree using registered ID (main_tree_to_execute from XML)
   try {
-    tree_ = std::make_unique<BT::Tree>(factory_.createTreeFromFile(tree_path, blackboard_));
+    tree_ = std::make_unique<BT::Tree>(factory_.createTree("MainTree", blackboard_));
     RCLCPP_INFO(this->get_logger(), "Behavior tree loaded successfully");
   } catch (const std::exception & e) {
-    RCLCPP_ERROR(this->get_logger(), "Failed to load behavior tree: %s", e.what());
+    RCLCPP_ERROR(this->get_logger(), "Failed to create behavior tree: %s", e.what());
     throw;
   }
 }
@@ -147,6 +251,23 @@ void BTExecutorNode::initializeBehaviorTree()
 bool BTExecutorNode::isValidToolId(int32_t tool_id) const
 {
   return tool_id >= min_tool_id_ && tool_id <= max_tool_id_;
+}
+
+std::string BTExecutorNode::getSubtreeNameForTool(int32_t tool_id) const
+{
+  // Map tool IDs to subtree names based on main_tree.xml structure
+  switch (tool_id) {
+    case 0:
+      return "IdleBehavior";
+    case 1:
+      return "Tool1Behavior (esc_top_surface)";
+    case 2:
+      return "Tool2Behavior";
+    case 3:
+      return "Tool3Behavior";
+    default:
+      return "Unknown";
+  }
 }
 
 void BTExecutorNode::handleSetTool(
@@ -192,6 +313,16 @@ void BTExecutorNode::tickTree()
     RCLCPP_WARN_THROTTLE(this->get_logger(), *this->get_clock(), 5000,
                          "Behavior tree not initialized");
     return;
+  }
+
+  // Log active subtree when tool changes
+  static int32_t last_logged_active_tool = -999;
+  int32_t current_tool = active_tool_id_.load();
+  if (current_tool != last_logged_active_tool) {
+    std::string subtree_name = getSubtreeNameForTool(current_tool);
+    RCLCPP_INFO(this->get_logger(), "Executing subtree: %s (tool_id=%d)", 
+                subtree_name.c_str(), current_tool);
+    last_logged_active_tool = current_tool;
   }
 
   // Tick the tree

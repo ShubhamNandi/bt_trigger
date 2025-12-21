@@ -1,0 +1,104 @@
+<root BTCPP_format="4">
+    <BehaviorTree ID="esc_wipe_drop_slide">
+        <Sequence name="esc_wipe_drop_slide">
+
+ <MotionCommandActionClient name="home_escsw"
+                                     action_name="manipulation_action_server/motion_command"
+                                     motion_type="0"
+                                     planning_group_name="ur5e_manipulator"
+                                     target_joint_angles="{home_escsw}"
+                                     joint_max_velocity_scaling_factor="0.1"
+                                     joint_max_acceleration_scaling_factor="0.2"/>
+        <MotionCommandActionClient name="app_to_drop1"
+                                     action_name="manipulation_action_server/motion_command"
+                                     motion_type="0"
+                                     planning_group_name="ur5e_manipulator"
+                                     target_joint_angles="{app_to_drop1}"
+                                     joint_max_velocity_scaling_factor="0.1"
+                                     joint_max_acceleration_scaling_factor="0.2"/>
+        <MotionCommandActionClient name="app_to_drop2"
+                                     action_name="manipulation_action_server/motion_command"
+                                     motion_type="1"
+                                     planning_group_name="ur5e_manipulator"
+                                     target_poses="{app_to_drop2}"
+                                     end_effector_frame="ESC_TOOL"
+                                     reference_frame="Cassette_Plane"
+                                     cs_max_velocity_scaling_factor="0.1"
+                                     cs_max_acceleration_scaling_factor="0.1"
+                                     eef_step="0.01"
+                                     jump_threshold="0.0"
+                                     avoid_collisions="true"/>
+        <MotionCommandActionClient name="drop"
+                                     action_name="manipulation_action_server/motion_command"
+                                     motion_type="1"
+                                     planning_group_name="ur5e_manipulator"
+                                     target_poses="{drop}"
+                                     end_effector_frame="ESC_TOOL"
+                                     reference_frame="Cassette_Plane"
+                                     cs_max_velocity_scaling_factor="0.1"
+                                     cs_max_acceleration_scaling_factor="0.1"
+                                     eef_step="0.01"
+                                     jump_threshold="0.0"
+                                     avoid_collisions="true"/>
+                                     <!-- IO relese -->
+        <SubTree ID="Gripper2Off"/>
+        <MotionCommandActionClient name="slide_drop"
+                                     action_name="manipulation_action_server/motion_command"
+                                     motion_type="1"
+                                     planning_group_name="ur5e_manipulator"
+                                     target_poses="{slide_drop}"
+                                     end_effector_frame="ESC_TOOL"
+                                     reference_frame="Cassette_Plane"
+                                     cs_max_velocity_scaling_factor="0.1"
+                                     cs_max_acceleration_scaling_factor="0.1"
+                                     eef_step="0.01"
+                                     jump_threshold="0.0"
+                                     avoid_collisions="true"/>
+              <Delay delay_msec="5000">
+        <AlwaysSuccess/>
+      </Delay>
+        <MotionCommandActionClient name="slide"
+                                     action_name="manipulation_action_server/motion_command"
+                                     motion_type="1"
+                                     planning_group_name="ur5e_manipulator"
+                                     target_poses="{slide}"
+                                     end_effector_frame="ESC_TOOL"
+                                     reference_frame="Cassette_Plane"
+                                     cs_max_velocity_scaling_factor="0.1"
+                                     cs_max_acceleration_scaling_factor="0.1"
+                                     eef_step="0.01"
+                                     jump_threshold="0.0"
+                                     avoid_collisions="true"/>
+              <Delay delay_msec="5000">
+        <AlwaysSuccess/>
+      </Delay>
+        <MotionCommandActionClient name="app_to_drop2"
+                                     action_name="manipulation_action_server/motion_command"
+                                     motion_type="1"
+                                     planning_group_name="ur5e_manipulator"
+                                     target_poses="{app_to_drop2}"
+                                     end_effector_frame="ESC_TOOL"
+                                     reference_frame="Cassette_Plane"
+                                     cs_max_velocity_scaling_factor="0.1"
+                                     cs_max_acceleration_scaling_factor="0.1"
+                                     eef_step="0.01"
+                                     jump_threshold="0.0"
+                                     avoid_collisions="true"/>
+        <MotionCommandActionClient name="app_to_drop1"
+                                     action_name="manipulation_action_server/motion_command"
+                                     motion_type="0"
+                                     planning_group_name="ur5e_manipulator"
+                                     target_joint_angles="{app_to_drop1}"
+                                     joint_max_velocity_scaling_factor="0.1"
+                                     joint_max_acceleration_scaling_factor="0.2"/>
+        <MotionCommandActionClient name="home_escsw"
+                                     action_name="manipulation_action_server/motion_command"
+                                     motion_type="0"
+                                     planning_group_name="ur5e_manipulator"
+                                     target_joint_angles="{home_escsw}"
+                                     joint_max_velocity_scaling_factor="0.1"
+                                     joint_max_acceleration_scaling_factor="0.2"/>
+
+        </Sequence>
+    </BehaviorTree>
+</root>

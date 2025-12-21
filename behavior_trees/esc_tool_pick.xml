@@ -1,0 +1,107 @@
+<root BTCPP_format="4">
+    <BehaviorTree ID="esc_tool_pick">
+        <Sequence name="top_surface">
+        <SubTree ID="UnlockTool"/>
+        <MotionCommandActionClient name="home_nta_J"
+                                     action_name="manipulation_action_server/motion_command"
+                                     motion_type="0"
+                                     planning_group_name="ur5e_manipulator"
+                                     target_joint_angles="{home_nta}"
+                                     joint_max_velocity_scaling_factor="0.1"
+                                     joint_max_acceleration_scaling_factor="0.2"/>
+        <MotionCommandActionClient name="pre_app_escsw"
+                                     action_name="manipulation_action_server/motion_command"
+                                     motion_type="0"
+                                     planning_group_name="ur5e_manipulator"
+                                     target_joint_angles="{pre_app_escsw}"
+                                     joint_max_velocity_scaling_factor="0.1"
+                                     joint_max_acceleration_scaling_factor="0.2"/>
+        <MotionCommandActionClient name="dock_escsw_a1"
+                                     action_name="manipulation_action_server/motion_command"
+                                     motion_type="1"
+                                     planning_group_name="ur5e_manipulator"
+                                     target_poses="{dock_escsw_a1}"
+                                     end_effector_frame="tool0"
+                                     reference_frame="End_Effector_Plane"
+                                     cs_max_velocity_scaling_factor="0.1"
+                                     cs_max_acceleration_scaling_factor="0.1"
+                                     eef_step="0.01"
+                                     jump_threshold="0.0"
+                                     avoid_collisions="true"/>
+        <MotionCommandActionClient name="pre_doc_escsw"
+                                     action_name="manipulation_action_server/motion_command"
+                                     motion_type="1"
+                                     planning_group_name="ur5e_manipulator"
+                                     target_poses="{pre_doc_escsw}"
+                                     end_effector_frame="tool0"
+                                     reference_frame="End_Effector_Plane"
+                                     cs_max_velocity_scaling_factor="0.1"
+                                     cs_max_acceleration_scaling_factor="0.1"
+                                     eef_step="0.01"
+                                     jump_threshold="0.0"
+                                     avoid_collisions="true"/>
+        <MotionCommandActionClient name="dock_escsw"
+                                     action_name="manipulation_action_server/motion_command"
+                                     motion_type="1"
+                                     planning_group_name="ur5e_manipulator"
+                                     target_poses="{dock_escsw}"
+                                     end_effector_frame="tool0"
+                                     reference_frame="End_Effector_Plane"
+                                     cs_max_velocity_scaling_factor="0.1"
+                                     cs_max_acceleration_scaling_factor="0.1"
+                                     eef_step="0.01"
+                                     jump_threshold="0.0"
+                                     avoid_collisions="true"/>
+                                     <!-- IO Trigger -->
+        
+        
+        <SubTree ID="LockTool"/>
+       
+
+        <MotionCommandActionClient name="pre_doc_escsw"
+                                     action_name="manipulation_action_server/motion_command"
+                                     motion_type="1"
+                                     planning_group_name="ur5e_manipulator"
+                                     target_poses="{pre_doc_escsw}"
+                                     end_effector_frame="tool0"
+                                     reference_frame="End_Effector_Plane"
+                                     cs_max_velocity_scaling_factor="0.1"
+                                     cs_max_acceleration_scaling_factor="0.1"
+                                     eef_step="0.01"
+                                     jump_threshold="0.0"
+                                     avoid_collisions="true"/>
+        <MotionCommandActionClient name="exit_dock_escsw"
+                                     action_name="manipulation_action_server/motion_command"
+                                     motion_type="1"
+                                     planning_group_name="ur5e_manipulator"
+                                     target_poses="{exit_dock_escsw}"
+                                     end_effector_frame="tool0"
+                                     reference_frame="End_Effector_Plane"
+                                     cs_max_velocity_scaling_factor="0.1"
+                                     cs_max_acceleration_scaling_factor="0.1"
+                                     eef_step="0.01"
+                                     jump_threshold="0.0"
+                                     avoid_collisions="true"/>
+        <MotionCommandActionClient name="up_exit_escsw"
+                                     action_name="manipulation_action_server/motion_command"
+                                     motion_type="1"
+                                     planning_group_name="ur5e_manipulator"
+                                     target_poses="{up_exit_escsw}"
+                                     end_effector_frame="tool0"
+                                     reference_frame="End_Effector_Plane"
+                                     cs_max_velocity_scaling_factor="0.1"
+                                     cs_max_acceleration_scaling_factor="0.1"
+                                     eef_step="0.01"
+                                     jump_threshold="0.0"
+                                     avoid_collisions="true"/>
+        <MotionCommandActionClient name="home_escsw"
+                                     action_name="manipulation_action_server/motion_command"
+                                     motion_type="0"
+                                     planning_group_name="ur5e_manipulator"
+                                     target_joint_angles="{home_escsw}"
+                                     joint_max_velocity_scaling_factor="0.1"
+                                     joint_max_acceleration_scaling_factor="0.2"/>
+
+        </Sequence>
+    </BehaviorTree>
+</root>

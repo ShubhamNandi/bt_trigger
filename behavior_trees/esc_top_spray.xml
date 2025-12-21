@@ -1,0 +1,97 @@
+<root BTCPP_format="4">
+    <BehaviorTree ID="esc_top_spray">
+        <Sequence name="esc_top_spray">
+
+        <MotionCommandActionClient name="dip_spray_appr"
+                                     action_name="manipulation_action_server/motion_command"
+                                     motion_type="1"
+                                     planning_group_name="ur5e_manipulator"
+                                     target_poses="{dip_spray_appr}"
+                                     end_effector_frame="ESC_TOOL"
+                                     reference_frame="End_Effector_Plane"
+                                     cs_max_velocity_scaling_factor="0.1"
+                                     cs_max_acceleration_scaling_factor="0.1"
+                                     eef_step="0.01"
+                                     jump_threshold="0.0"
+                                     avoid_collisions="true"/>
+        <MotionCommandActionClient name="pre_spr1top"
+                                     action_name="manipulation_action_server/motion_command"
+                                     motion_type="1"
+                                     planning_group_name="ur5e_manipulator"
+                                     target_poses="{pre_spr1top}"
+                                     end_effector_frame="ESC_TOOL"
+                                     reference_frame="End_Effector_Plane"
+                                     cs_max_velocity_scaling_factor="0.1"
+                                     cs_max_acceleration_scaling_factor="0.1"
+                                     eef_step="0.01"
+                                     jump_threshold="0.0"
+                                     avoid_collisions="true"/>
+        <MotionCommandActionClient name="pre_spr2top"
+                                     action_name="manipulation_action_server/motion_command"
+                                     motion_type="1"
+                                     planning_group_name="ur5e_manipulator"
+                                     target_poses="{pre_spr2top}"
+                                     end_effector_frame="ESC_TOOL"
+                                     reference_frame="End_Effector_Plane"
+                                     cs_max_velocity_scaling_factor="0.1"
+                                     cs_max_acceleration_scaling_factor="0.1"
+                                     eef_step="0.01"
+                                     jump_threshold="0.0"
+                                     avoid_collisions="true"/>
+        <MotionCommandActionClient name="pre_soln_top"
+                                     action_name="manipulation_action_server/motion_command"
+                                     motion_type="1"
+                                     planning_group_name="ur5e_manipulator"
+                                     target_poses="{pre_soln_top}"
+                                     end_effector_frame="ESC_TOOL"
+                                     reference_frame="End_Effector_Plane"
+                                     cs_max_velocity_scaling_factor="0.1"
+                                     cs_max_acceleration_scaling_factor="0.1"
+                                     eef_step="0.01"
+                                     jump_threshold="0.0"
+                                     avoid_collisions="true"/>
+        <!-- Io Trigger -->
+                      <Delay delay_msec="7000">
+        <AlwaysSuccess/>
+      </Delay>
+
+        <MotionCommandActionClient name="pre_spr2top"
+                                     action_name="manipulation_action_server/motion_command"
+                                     motion_type="1"
+                                     planning_group_name="ur5e_manipulator"
+                                     target_poses="{pre_spr2top}"
+                                     end_effector_frame="ESC_TOOL"
+                                     reference_frame="End_Effector_Plane"
+                                     cs_max_velocity_scaling_factor="0.1"
+                                     cs_max_acceleration_scaling_factor="0.1"
+                                     eef_step="0.01"
+                                     jump_threshold="0.0"
+                                     avoid_collisions="true"/>
+        <MotionCommandActionClient name="pre_spr1top"
+                                     action_name="manipulation_action_server/motion_command"
+                                     motion_type="1"
+                                     planning_group_name="ur5e_manipulator"
+                                     target_poses="{pre_spr1top}"
+                                     end_effector_frame="ESC_TOOL"
+                                     reference_frame="End_Effector_Plane"
+                                     cs_max_velocity_scaling_factor="0.1"
+                                     cs_max_acceleration_scaling_factor="0.1"
+                                     eef_step="0.01"
+                                     jump_threshold="0.0"
+                                     avoid_collisions="true"/>
+        <MotionCommandActionClient name="dip_spray_appr"
+                                     action_name="manipulation_action_server/motion_command"
+                                     motion_type="1"
+                                     planning_group_name="ur5e_manipulator"
+                                     target_poses="{dip_spray_appr}"
+                                     end_effector_frame="ESC_TOOL"
+                                     reference_frame="End_Effector_Plane"
+                                     cs_max_velocity_scaling_factor="0.1"
+                                     cs_max_acceleration_scaling_factor="0.1"
+                                     eef_step="0.01"
+                                     jump_threshold="0.0"
+                                     avoid_collisions="true"/>
+
+        </Sequence>
+    </BehaviorTree>
+</root>
