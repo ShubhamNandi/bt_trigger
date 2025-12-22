@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root BTCPP_format="4" main_tree_to_execute="MainToolTree">
+  
+  <BehaviorTree ID="MainToolTree">
+    <!-- 
+      ReactiveFallback: Re-evaluates children on every tick
+      First successful condition's sequence runs
+      If active_tool_id changes, different subtree activates
+    -->
+    <ReactiveFallback name="ToolSelector">
+      
+      <!-- Idle State (tool_id = 0) -->
+      <Sequence name="IdleSequence">
+        <IsTool tool_id="0" name="CheckIdle"/>
+        <Sequence name="EnsureIdle">
+          <!-- If not already idle, do transition first -->
+          <ReactiveFallback name="ToIdleTransition">
+            <IsTool tool_id="0" name="AlreadyIdle"/>
+            <!-- Route to tool 0: transition from current tool to idle -->
+            <ReactiveFallback name="FromTo0">
+              <Sequence name="From1To0">
+                <IsTool tool_id="1" name="CurrentIs1"/>
+                <SubTree ID="one_to_zero" _autoremap="true"/>
+              </Sequence>
+              <Sequence name="From2To0">
+                <IsTool tool_id="2" name="CurrentIs2"/>
+                <SubTree ID="two_to_zero" _autoremap="true"/>
+              </Sequence>
+              <Sequence name="From3To0">
+                <IsTool tool_id="3" name="CurrentIs3"/>
+                <SubTree ID="three_to_zero" _autoremap="true"/>
+              </Sequence>
+            </ReactiveFallback>
+          </ReactiveFallback>
+          <!-- Now execute idle behavior -->
+          <SubTree ID="IdleBehavior"/>
+        </Sequence>
+      </Sequence>
+
+      <!-- Tool 1: Chamber Tool -->
+      <Sequence name="Tool1Sequence">
+        <IsTool tool_id="1" name="CheckTool1"/>
+        <Sequence name="EnsureTool1">
+          <!-- If not already tool 1, do transition first -->
+          <ReactiveFallback name="Tool1Transition">
+            <IsTool tool_id="1" name="AlreadyTool1"/>
+            <!-- Route to tool 1: transition from current tool to tool 1 -->
+            <ReactiveFallback name="FromTo1">
+              <Sequence name="From0To1">
+                <IsTool tool_id="0" name="CurrentIs0"/>
+                <SubTree ID="zero_to_one" _autoremap="true"/>
+              </Sequence>
+              <Sequence name="From2To1">
+                <IsTool tool_id="2" name="CurrentIs2"/>
+                <SubTree ID="two_to_one" _autoremap="true"/>
+              </Sequence>
+              <Sequence name="From3To1">
+                <IsTool tool_id="3" name="CurrentIs3"/>
+                <SubTree ID="three_to_one" _autoremap="true"/>
+              </Sequence>
+            </ReactiveFallback>
+          </ReactiveFallback>
+        </Sequence>
+      </Sequence>
+
+      <!-- Tool 2: ESC Tool -->
+      <Sequence name="Tool2Sequence">
+        <IsTool tool_id="2" name="CheckTool2"/>
+        <Sequence name="EnsureTool2">
+          <!-- If not already tool 2, do transition first -->
+          <ReactiveFallback name="Tool2Transition">
+            <IsTool tool_id="2" name="AlreadyTool2"/>
+            <!-- Route to tool 2: transition from current tool to tool 2 -->
+            <ReactiveFallback name="FromTo2">
+              <Sequence name="From0To2">
+                <IsTool tool_id="0" name="CurrentIs0"/>
+                <SubTree ID="zero_to_two" _autoremap="true"/>
+              </Sequence>
+              <Sequence name="From1To2">
+                <IsTool tool_id="1" name="CurrentIs1"/>
+                <SubTree ID="one_to_two" _autoremap="true"/>
+              </Sequence>
+              <Sequence name="From3To2">
+                <IsTool tool_id="3" name="CurrentIs3"/>
+                <SubTree ID="three_to_two" _autoremap="true"/>
+              </Sequence>
+            </ReactiveFallback>
+          </ReactiveFallback>
+        </Sequence>
+      </Sequence>
+
+      <!-- Tool 3: Vacuum Tool -->
+      <Sequence name="Tool3Sequence">
+        <IsTool tool_id="3" name="CheckTool3"/>
+        <Sequence name="EnsureTool3">
+          <!-- If not already tool 3, do transition first -->
+          <ReactiveFallback name="Tool3Transition">
+            <IsTool tool_id="3" name="AlreadyTool3"/>
+            <!-- Route to tool 3: transition from current tool to tool 3 -->
+            <ReactiveFallback name="FromTo3">
+              <Sequence name="From0To3">
+                <IsTool tool_id="0" name="CurrentIs0"/>
+                <SubTree ID="zero_to_three" _autoremap="true"/>
+              </Sequence>
+              <Sequence name="From1To3">
+                <IsTool tool_id="1" name="CurrentIs1"/>
+                <SubTree ID="one_to_three" _autoremap="true"/>
+              </Sequence>
+              <Sequence name="From2To3">
+                <IsTool tool_id="2" name="CurrentIs2"/>
+                <SubTree ID="two_to_three" _autoremap="true"/>
+              </Sequence>
+            </ReactiveFallback>
+          </ReactiveFallback>
+        </Sequence>
+      </Sequence>
+
+      <!-- ADD MORE TOOLS HERE -->
+      <!-- 
+      <Sequence name="ToolXSequence">
+        <IsTool tool_id="X" name="CheckToolX"/>
+        <SubTree ID="ToolXBehavior"/>
+      </Sequence>
+      -->
+
+    </ReactiveFallback>
+  </BehaviorTree>
+
+  <!-- Subtree: Idle Behavior -->
+  <BehaviorTree ID="IdleBehavior">
+    <Sequence name="IdleActions">
+      <AlwaysSuccess name="IdlePlaceholder"/>
+    </Sequence>
+  </BehaviorTree>
+
+</root>
+
